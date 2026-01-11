@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <title>Smart Inventory System - Anmeldung</title>
+
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <style>
+        /* Hintergrund mit Farbverlauf */
+        body {
+            background: linear-gradient(to right, #007bff, #00c6ff);
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        /* Login-Box Styling */
+        .login-container {
+            background: white;
+            padding: 40px;
+            border-radius: 10px;
+            box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.2);
+            text-align: center;
+            max-width: 400px;
+            width: 100%;
+        }
+
+        .logo {
+            font-size: 40px;
+            color: #007bff;
+        }
+
+        /* Überschrift */
+        .login-container h2 {
+            color: #007bff;
+            margin-bottom: 10px;
+        }
+
+        .login-container p {
+            font-size: 14px;
+            color: #666;
+        }
+
+        /* Animierter Login-Button */
+        .login-btn {
+            background: #007bff;
+            border: none;
+            padding: 12px 20px;
+            font-size: 18px;
+            transition: background 0.3s, transform 0.2s;
+            width: 100%;
+        }
+
+        .login-btn:hover {
+            background: #0056b3;
+            transform: scale(1.05);
+        }
+
+        /* Footer */
+        .footer {
+            font-size: 12px;
+            margin-top: 15px;
+            color: #999;
+        }
+    </style>
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons/font/bootstrap-icons.css">
+</head>
+<body>
+
+<div class="login-container">
+    <div class="logo">
+        <i class="bi bi-box-seam"></i>
+    </div>
+
+    <h2>Smart Inventory System</h2>
+    <p>Effiziente Verwaltung Ihres Lager.</p>
+
+    <!-- Keycloak Login Button -->
+    <a href="/web/dashboard" class="btn btn-primary login-btn">
+        <i class="bi bi-key"></i> Mit Keycloak anmelden
+    </a>
+
+    <!-- Footer mit Support-Link -->
+    <div class="footer">
+        <p>Benötigen Sie Hilfe? <a href="#">Support kontaktieren</a></p>
+    </div>
+</div>
+
+<!-- Bootstrap JS Bundle -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

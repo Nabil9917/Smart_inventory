@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <title>{#if action == "create"}Neues Inventory anlegen{#else}Inventory bearbeiten{/if}</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body>
+<div class="container mt-5">
+    <h1 class="mb-4">
+        {#if action == "create"}
+            Neues Inventory anlegen
+        {#else}
+            Inventory bearbeiten
+        {/if}
+    </h1>
+    <form action="{#if action == 'create'}/web/inventory/new{#else}/web/inventory/{inventory.id}/edit{/if}" method="post">
+        <div class="mb-3">
+            <label for="productId" class="form-label">Produkt ID:</label>
+            <input type="number" id="productId" name="productId" class="form-control" value="{inventory.product.id}" required>
+        </div>
+        <div class="mb-3">
+            <label for="quantity" class="form-label">Menge:</label>
+            <input type="number" id="quantity" name="quantity" class="form-control" value="{inventory.quantity}" required>
+        </div>
+        <div class="mb-3">
+            <label for="minStock" class="form-label">Mindestbestand:</label>
+            <input type="number" id="minStock" name="minStock" class="form-control" value="{inventory.minStock}" required>
+        </div>
+        <div class="mb-3">
+            <label for="location" class="form-label">Standort:</label>
+            <input type="number" id="location" name="location" class="form-control" value="{inventory.location}" required>
+        </div>
+        <button type="submit" class="btn btn-primary">
+            {#if action == "create"}Erstellen{#else}Aktualisieren{/if}
+        </button>
+        <a href="/web/inventory" class="btn btn-secondary">Abbrechen</a>
+    </form>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

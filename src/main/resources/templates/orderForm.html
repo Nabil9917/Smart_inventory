@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <title>{#if action == "create"}Neue Order anlegen{#else}Order bearbeiten{/if}</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body>
+<div class="container mt-5">
+    <h1 class="mb-4">
+        {#if action == "create"}
+            Neue Order anlegen
+        {#else}
+            Order bearbeiten
+        {/if}
+    </h1>
+
+    <form action="{#if action == 'create'}/web/orders/new{#else}/web/orders/{order.id}/edit{/if}" method="post">
+        <!-- Order Date -->
+        <div class="mb-3">
+            <label for="orderDate" class="form-label">Order Datum:</label>
+            <input type="date" id="orderDate" name="orderDate" class="form-control" value="{order.orderDate}" required>
+        </div>
+
+        <!-- Delivery Date -->
+        <div class="mb-3">
+            <label for="deliveryDate" class="form-label">Liefer Datum:</label>
+            <input type="date" id="deliveryDate" name="deliveryDate" class="form-control" value="{order.deliveryDate}" required>
+        </div>
+
+        <!-- Status -->
+        <div class="mb-3">
+            <label for="status" class="form-label">Status:</label>
+            <select id="status" name="status" class="form-control" required>
+                <option value="CREATED" {#if order.status == "CREATED"}selected{/if}>Erstellt</option>
+                <option value="PROCESSING" {#if order.status == "PROCESSING"}selected{/if}>In Bearbeitung</option>
+                <option value="SHIPPED" {#if order.status == "SHIPPED"}selected{/if}>Versandt</option>
+                <option value="DELIVERED" {#if order.status == "DELIVERED"}selected{/if}>Geliefert</option>
+                <option value="CANCELLED" {#if order.status == "CANCELLED"}selected{/if}>Storniert</option>
+            </select>
+        </div>
+
+        <!-- Items Section -->
+        <div class="mb-4">
+            <label class="form-label">Items:</label>
+            <div id="items">
+                {#for item in order.items}
+                    <div class="item row mb-3">
+                        <div class="col-md-6">
+                            <input type="number" name="productId" class="form-control" value="{item.productId}" placeholder="Product ID" required>
+                        </div>
+                        <div class="col-md-4">
+                            <input type="number" name="quantity" class="form-control" value="{item.quantity}" placeholder="Quantity" required>
+                        </div>
+                        <div class="col-md-2">
+                            <button type="button" class="btn btn-danger" onclick="removeItem(this)">Remove</button>
+                        </div>
+                    </div>
+                {/for}
+            </div>
+            <button type="button" class="btn btn-success" onclick="addItem()">Add Item</button>
+        </div>
+
+        <!-- Submit and Cancel Buttons -->
+        <div class="mb-3">
+            <button type="submit" class="btn btn-primary">
+                {#if action == "create"}Erstellen{#else}Aktualisieren{/if}
+            </button>
+            <a href="/web/orders" class="btn btn-secondary">Abbrechen</a>
+        </div>
+    </form>
+</div>
+
+<script>
+    function addItem() {
+        const itemsDiv = document.getElementById('items');
+        const newItem = document.createElement('div');
+        newItem.className = 'item row mb-3';
+        newItem.innerHTML = `
+            <div class="col-md-6">
+                <input type="number" name="productId" class="form-control" placeholder="Product ID" required>
+            </div>
+            <div class="col-md-4">
+                <input type="number" name="quantity" class="form-control" placeholder="Quantity" required>
+            </div>
+            <div class="col-md-2">
+                <button type="button" class="btn btn-danger" onclick="removeItem(this)">Remove</button>
+            </div>
+        `;
+        itemsDiv.appendChild(newItem);
+    }
+
+    function removeItem(button) {
+        const itemDiv = button.closest('.item');
+        itemDiv.remove();
+    }
+</script>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
+
